@@ -1,0 +1,60 @@
+# Sestaví debug APK aplikace PC Ovladač.
+#  - při každém pushi do main/master a ručně (Actions → Sestavit APK → Run workflow)
+#  - APK je ke stažení jako artifact běhu a zároveň v sekci Releases
+name: Sestavit APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # potřeba pro vytvoření Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Stažení kódu
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle (s cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Sestavení debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Přejmenování APK
+        run: |
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk "../out/PC-Ovladac-${{ github.run_number }}.apk"
+
+      - name: Nahrání APK jako artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-Ovladac-apk-${{ github.run_number }}
+          path: out/*.apk
+          retention-days: 30
+
+      - name: Vydání (Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: PC Ovladač – sestavení ${{ github.run_number }}
+          body: |
+            Automaticky sestavené debug APK z commitu ${{ github.sha }}.
+            Stáhni soubor .apk níže v sekci Assets a nainstaluj ho do telefonu.
+          files: out/*.apk
+          make_latest: true

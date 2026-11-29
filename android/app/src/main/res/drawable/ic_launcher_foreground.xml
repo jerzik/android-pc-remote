@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikona: obrys myši na modrém pozadí -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,30 C45,30 40,36 40,44 L40,64 C40,72 46,78 54,78 C62,78 68,72 68,64 L68,44 C68,36 63,30 54,30 Z M54,34 C60,34 64,38 64,44 L64,64 C64,70 60,74 54,74 C48,74 44,70 44,64 L44,44 C44,38 48,34 54,34 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52,38 L56,38 L56,50 L52,50 Z" />
+</vector>

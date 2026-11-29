@@ -1,0 +1,32 @@
+# --- Android / Gradle ---
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+!android/app/debug.keystore
+*.jks
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+# --- Systém ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Lokální balíčky ---
+RemotePC*.zip
