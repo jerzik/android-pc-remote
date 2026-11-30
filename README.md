@@ -16,6 +16,7 @@ Telefon s Androidem (vysílač) ovládá myš a klávesnici počítače s Window
 | `pc/spustit_prijimac.bat` | Nainstaluje knihovny a spustí přijímač (dvojklik) |
 | `pc/povolit_firewall.bat` | Povolí port 8765 ve Windows firewallu (spustit jako správce) |
 | `.github/workflows/build-apk.yml` | GitHub Actions: automatické sestavení APK + Release |
+| `web/` | Prezentační stránka projektu pro jerzik.cz/vyvoj/pc-ovladac/ |
 
 ## Funkce aplikace
 
